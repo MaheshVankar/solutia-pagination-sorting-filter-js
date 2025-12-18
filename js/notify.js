@@ -1,4 +1,3 @@
-// js/notify.js
 
 function triggerEmailNotification() {
   const messageBox = document.getElementById("formMessage");

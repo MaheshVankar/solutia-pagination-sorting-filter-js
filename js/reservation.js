@@ -1,4 +1,3 @@
-// js/reservation.js
 
 document.getElementById("reservation-form").innerHTML = `
   <div class="card">
@@ -60,7 +59,6 @@ form.addEventListener("submit", async (e) => {
   const itemId = itemSelect.value;
   const dateInput = document.getElementById("reservationDate");
 
-  // Employee ID
   if (!employeeId.value.trim()) {
     employeeId.classList.add("is-invalid");
     isValid = false;
@@ -68,7 +66,6 @@ form.addEventListener("submit", async (e) => {
     employeeId.classList.remove("is-invalid");
   }
 
-  // Item
   if (!itemId) {
     itemSelect.classList.add("is-invalid");
     isValid = false;
@@ -76,7 +73,6 @@ form.addEventListener("submit", async (e) => {
     itemSelect.classList.remove("is-invalid");
   }
 
-  // Date logic
   const selectedDate = new Date(dateInput.value);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -116,7 +112,6 @@ async function submitReservation(payload) {
 
     form.reset();
 
-    // optional: trigger email
     sendNotificationEmail();
 
   } catch (err) {

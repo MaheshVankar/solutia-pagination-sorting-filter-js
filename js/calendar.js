@@ -1,4 +1,3 @@
-// js/calendar.js
 
 const calendarContainer = document.getElementById("calendar-view");
 
@@ -16,7 +15,7 @@ const calendarEl = document.getElementById("calendar");
 
 const today = new Date();
 const year = today.getFullYear();
-const month = today.getMonth(); // 0-based
+const month = today.getMonth(); 
 
 function renderCalendar() {
   calendarEl.innerHTML = "";
@@ -24,7 +23,6 @@ function renderCalendar() {
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-  // empty cells before month start
   for (let i = 0; i < firstDay; i++) {
     calendarEl.innerHTML += `<div></div>`;
   }

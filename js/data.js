@@ -1,4 +1,3 @@
-// js/data.js
 
 const ITEMS = [
   { id: "B001", name: "Safety Boots", type: "Boots" },
@@ -26,7 +25,6 @@ const RESERVATION_HISTORY = [
     returnDate: null
   },
 
-  // ---- additional rows for pagination testing ----
 
   {
     employeeId: "E1003",

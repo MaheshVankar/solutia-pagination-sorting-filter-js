@@ -1,4 +1,3 @@
-// js/list.js
 
 const container = document.getElementById("equipment-list");
 
@@ -256,7 +255,6 @@ function renderTable() {
 
   const paginated = getPaginatedData(filteredData);
 
-  // Mobile view
   if (isMobile()) {
     tableWrapper.innerHTML = paginated.map(row => `
       <div class="card mb-2">
@@ -274,7 +272,6 @@ function renderTable() {
     return;
   }
 
-  // Desktop table
 tableWrapper.innerHTML = `
   <div class="table-scroll">
     <table class="table table-hover mb-0">
@@ -300,4 +297,3 @@ tableWrapper.innerHTML = `
 
 
 
-//Pagination//

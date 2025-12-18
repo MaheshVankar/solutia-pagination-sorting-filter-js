@@ -1,4 +1,3 @@
-// js/api.js
 
 function postReservation(payload) {
   console.log("POST /api/reservations", payload);
@@ -29,7 +28,6 @@ function sendNotificationEmail() {
 
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      // simulate success most of the time
       if (Math.random() > 0.2) {
         resolve({ sent: true });
       } else {
