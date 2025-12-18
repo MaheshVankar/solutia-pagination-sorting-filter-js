@@ -80,32 +80,32 @@ fetchEquipmentHistory().then(data => {
 let sortField = null;
 let sortDirection = "asc";
 
-function renderTable() {
-  if (filteredData.length === 0) {
-    tableWrapper.innerHTML = `
-      <div class="alert alert-info">No data found.</div>
-    `;
-    return;
-  }
+// function renderTable() {
+//   if (filteredData.length === 0) {
+//     tableWrapper.innerHTML = `
+//       <div class="alert alert-info">No data found.</div>
+//     `;
+//     return;
+//   }
 
-  tableWrapper.innerHTML = `
-    <table class="table table-hover">
-      <thead class="table-light sticky-top">
-       <tr>
-  <th onclick="sortBy('employeeId')">Employee ID</th>
-  <th onclick="sortBy('startDate')">Date</th>
-  <th onclick="sortBy('itemName')">Item</th>
-  <th>Status</th>
-  <th onclick="sortBy('returnDate')">Return Date</th>
-</tr>
+//   tableWrapper.innerHTML = `
+//     <table class="table table-hover">
+//       <thead class="table-light sticky-top">
+//        <tr>
+//   <th onclick="sortBy('employeeId')">Employee ID</th>
+//   <th onclick="sortBy('startDate')">Date</th>
+//   <th onclick="sortBy('itemName')">Item</th>
+//   <th>Status</th>
+//   <th onclick="sortBy('returnDate')">Return Date</th>
+// </tr>
 
-      </thead>
-      <tbody>
-        ${filteredData.map(renderRow).join("")}
-      </tbody>
-    </table>
-  `;
-}
+//       </thead>
+//       <tbody>
+//         ${filteredData.map(renderRow).join("")}
+//       </tbody>
+//     </table>
+//   `;
+// }
 function renderRow(row) {
   const badgeClass =
     row.status === "Returned" ? "success" :
@@ -182,29 +182,56 @@ function renderPaginationControls(totalItems) {
   const totalPages = Math.ceil(totalItems / pageSize);
 
   paginationEl.innerHTML = `
-    <div>
-      <label class="me-2">Rows per page:</label>
-      <select id="pageSizeSelect" class="form-select d-inline-block w-auto">
-        <option ${pageSize === 10 ? "selected" : ""}>10</option>
-        <option ${pageSize === 25 ? "selected" : ""}>25</option>
-        <option ${pageSize === 50 ? "selected" : ""}>50</option>
-      </select>
-    </div>
+  <div>
+    <label class="me-2">Rows per page:</label>
+    <select id="pageSizeSelect" class="form-select d-inline-block w-auto">
+      <option ${pageSize === 10 ? "selected" : ""}>10</option>
+      <option ${pageSize === 25 ? "selected" : ""}>25</option>
+      <option ${pageSize === 50 ? "selected" : ""}>50</option>
+    </select>
+  </div>
 
-    <div>
-      <button class="btn btn-sm btn-outline-secondary"
-        ${currentPage === 1 ? "disabled" : ""}
-        onclick="changePage(-1)">Prev</button>
+  <div>
+    <button id="prevPageBtn" class="btn btn-sm btn-outline-secondary"
+      ${currentPage === 1 ? "disabled" : ""}>
+      Prev
+    </button>
 
-      <span class="mx-2">
-        Page ${currentPage} of ${totalPages || 1}
-      </span>
+    <span class="mx-2">
+      Page ${currentPage} of ${totalPages || 1}
+    </span>
 
-      <button class="btn btn-sm btn-outline-secondary"
-        ${currentPage === totalPages ? "disabled" : ""}
-        onclick="changePage(1)">Next</button>
-    </div>
-  `;
+    <button id="nextPageBtn" class="btn btn-sm btn-outline-secondary"
+      ${currentPage === totalPages ? "disabled" : ""}>
+      Next
+    </button>
+  </div>
+`;
+document.getElementById("prevPageBtn")?.addEventListener("click", () => {
+  changePage(-1);
+});
+
+document.getElementById("nextPageBtn")?.addEventListener("click", () => {
+  changePage(1);
+});
+function changePage(direction) {
+  const totalPages = Math.ceil(filteredData.length / pageSize);
+
+  currentPage = Math.min(
+    Math.max(1, currentPage + direction),
+    totalPages
+  );
+
+  renderTable();
+}
+
+
+document.getElementById("pageSizeSelect").addEventListener("change", e => {
+  pageSize = Number(e.target.value);
+  currentPage = 1;
+  renderTable();
+});
+
 
   document
     .getElementById("pageSizeSelect")
@@ -270,6 +297,7 @@ tableWrapper.innerHTML = `
 
   renderPaginationControls(filteredData.length);
 }
+
 
 
 //Pagination//

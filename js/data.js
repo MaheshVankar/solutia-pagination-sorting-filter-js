@@ -99,6 +99,15 @@ const RESERVATION_HISTORY = [
     status: "Pending",
     startDate: "2024-06-10",
     returnDate: null
+  },
+    {
+    employeeId: "E1011",
+    employeeName: "steve Young",
+    itemId: "B001",
+    itemName: "Safety Boots",
+    status: "Pending",
+    startDate: "2024-06-10",
+    returnDate: null
   }
 ];
 
