@@ -1,0 +1,35 @@
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day {
+  padding: 10px;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.calendar-day.available {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.calendar-day.unavailable {
+  background-color: #f8d7da;
+  color: #842029;
+  cursor: not-allowed;
+}
+.table-scroll {
+  max-height: 320px; /* adjust as needed */
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
